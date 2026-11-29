@@ -22,6 +22,13 @@
 
 
   /* -----------------------------------------
+     NAVBAR
+  ----------------------------------------- */
+
+  --color-slateblue: #2c44ca;
+
+
+  /* -----------------------------------------
      HOME TITLE
   ----------------------------------------- */
 
@@ -69,22 +76,51 @@
      FONT SIZE
   ----------------------------------------- */
 
-  --text-num-12: 12px;
-  --text-num-13: 13px;
+  --text-num-12: 0.75rem;
+  --text-num-13: 0.8125rem;
 
 
   /* -----------------------------------------
      LINE HEIGHT
   ----------------------------------------- */
 
-  --leading-num-18: 18px;
-  --leading-num-20: 20px;
+  --leading-num-18: 1.125rem;
+  --leading-num-20: 1.25rem;
 
 }
 
 
 /* =========================================
-   2. CUSTOMER REVIEW
+   2. GLOBAL BASE
+========================================= */
+
+@layer base {
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply m-0 leading-normal;
+    font-family: var(--font-inter);
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+}
+
+
+/* =========================================
+   3. CUSTOMER REVIEW
 ========================================= */
 
 /* Section background */
@@ -98,8 +134,8 @@
 
 .customer-review-card {
   min-width: 0;
-  padding: 24px;
-  border-radius: 16px;
+  padding: 1.5rem;
+  border-radius: 1rem;
   overflow: hidden;
 }
 
@@ -112,13 +148,13 @@
 
 
 /* =========================================
-   3. RESPONSIVE CUSTOMER REVIEW
+   4. RESPONSIVE CUSTOMER REVIEW
 ========================================= */
 
 @media (max-width: 640px) {
 
   .customer-review-card {
-    padding: 20px;
+    padding: 1.25rem;
   }
 
 }
