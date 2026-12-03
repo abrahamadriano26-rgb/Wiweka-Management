@@ -1,91 +1,81 @@
+
 const OurServiceTitle = () => {
   return (
     <section
       className="
-        w-full
-        min-h-63.75
-
-        bg-darkslateblue
-        overflow-hidden
-
+        relative
         flex
+        min-h-[15.9375rem]
+        w-full
         flex-col
         items-center
-
+        overflow-hidden
+        bg-gradient-to-b
+        from-[#071E3D]
+        to-[#1F4287]
         px-4
-        sm:px-6
-        md:px-8
-        lg:px-12
-
         py-10
-        sm:py-11
-        md:py-12
-        lg:py-12.5
-
-        text-white
-        font-inter
         text-center
+        font-inter
+        text-white
+        sm:px-6
+        sm:py-11
+        md:px-8
+        md:py-12
+        lg:px-12
+        lg:py-[3.375rem]
       "
     >
       {/* JUDUL */}
       <h1
         className="
           m-0
-
           text-[2.25rem]
+          font-bold
+          leading-[1.1]
+          [text-shadow:0_0.25rem_0.25rem_rgba(0,0,0,0.25)]
           sm:text-[2.5rem]
           md:text-[2.8125rem]
           lg:text-[4rem]
-
-          font-bold
-          leading-[1.1]
-
-          [text-shadow:0_4px_4px_rgba(0,0,0,0.25)]
         "
       >
-        Our Service
+        OUR SERVICE
       </h1>
-
-      {/* SPACER */}
-      <div className="h-3 sm:h-4 md:h-5 lg:h-6" />
 
       {/* GARIS */}
       <div
         className="
-          w-35
-          sm:w-40
-          md:w-45
-          lg:w-50
-
-          h-0.5
-
+          mt-6
+          h-[0.0625rem]
+          w-[8.75rem]
           bg-white
           opacity-80
+          sm:mt-7
+          sm:w-[10rem]
+          md:mt-8
+          md:w-[11.25rem]
+          lg:mt-[2.125rem]
+          lg:w-[12.5rem]
         "
       />
-
-      {/* SPACER */}
-      <div className="h-6 sm:h-7 md:h-8 lg:h-10" />
 
       {/* DESKRIPSI */}
       <p
         className="
-          m-0
-
+          mt-6
           max-w-[20rem]
-          sm:max-w-125
-          md:max-w-175
-          lg:max-w-200
-
           text-[0.8125rem]
-          sm:text-[0.875rem]
-          md:text-[0.9375rem]
-          lg:text-[1rem]
-
           font-normal
           leading-normal
-
-          text-center
+          sm:mt-7
+          sm:max-w-[31.25rem]
+          sm:text-[0.875rem]
+          md:mt-8
+          md:max-w-[43.75rem]
+          md:text-[0.9375rem]
+          lg:mt-[2.375rem]
+          lg:max-w-[62.5rem]
+          lg:text-base
         "
       >
         Accounting services and professional consultations designed to help

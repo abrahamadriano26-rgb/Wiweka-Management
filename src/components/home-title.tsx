@@ -1,4 +1,3 @@
-
 import Image from "next/image";
 
 const titleLines = [
@@ -23,25 +22,64 @@ export default function HomeTitle() {
 
   return (
     <section
-      className="hero-section relative w-full overflow-hidden
-      bg-[linear-gradient(90.06deg,#0a205f,#154999_99.5%,#d9d9d9)]"
+      className="
+        relative
+        w-full
+        overflow-hidden
+        bg-[linear-gradient(90.06deg,#0a205f,#154999_99.5%,#d9d9d9)]
+      "
     >
-      <div className="hero-content relative mx-auto min-h-[906px] max-w-[1440px]">
-
-        {/* HERO TITLE */}
+      <div
+        className="
+          relative
+          mx-auto
+          flex
+          min-h-[50rem]
+          max-w-[90rem]
+          flex-col
+          px-5
+          pb-12
+          pt-20
+          sm:px-8
+          md:px-12
+          lg:min-h-[56.625rem]
+          lg:flex-row
+          lg:items-start
+          lg:px-20
+          lg:pb-0
+          lg:pt-0
+        "
+      >
+        {/* HERO CONTENT */}
         <div
-          className="hero-title absolute left-[80px] top-[271px]
-          z-10 w-[900px] max-w-none"
+          className="
+            relative
+            z-10
+            w-full
+            lg:absolute
+            lg:left-[5rem]
+            lg:top-[16.9375rem]
+            lg:w-[56.25rem]
+          "
         >
+          {/* HERO TITLE */}
           <h1
-            className="font-inter text-[54px] font-bold
-            leading-[1.2] text-white
-            [filter:drop-shadow(0px_4px_4px_rgba(0,0,0,0.25))]"
+            className="
+              font-inter
+              text-[2.125rem]
+              font-bold
+              leading-[1.2]
+              text-white
+              [filter:drop-shadow(0_0.25rem_0.25rem_rgba(0,0,0,0.25))]
+              sm:text-[2.75rem]
+              md:text-[3.25rem]
+              lg:text-[3.375rem]
+            "
           >
             {titleLines.map((line, lineIndex) => (
               <span
                 key={lineIndex}
-                className="block whitespace-nowrap"
+                className="block whitespace-normal lg:whitespace-nowrap"
               >
                 {line.map((segment, segmentIndex) => (
                   <span
@@ -55,8 +93,13 @@ export default function HomeTitle() {
                       return (
                         <span
                           key={`${lineIndex}-${segmentIndex}-${index}`}
-                          className="inline-block mr-[0.16em]
-                          overflow-hidden align-bottom pb-[0.08em]"
+                          className="
+                            mr-[0.16em]
+                            inline-block
+                            overflow-hidden
+                            align-bottom
+                            pb-[0.08em]
+                          "
                         >
                           <span
                             className="hero-word inline-block"
@@ -74,14 +117,26 @@ export default function HomeTitle() {
               </span>
             ))}
           </h1>
-        </div>
 
-        {/* DESCRIPTION */}
-        <div
-          className="hero-description absolute left-[80px]
-          top-[575px] z-10 w-[641px] max-w-[48%]"
-        >
-          <p className="font-sf-pro text-xl leading-relaxed text-lavender">
+          {/* DESCRIPTION */}
+          <p
+            className="
+              mt-7
+              max-w-[40rem]
+              font-sf-pro
+              text-sm
+              leading-[1.7]
+              text-lavender
+              sm:text-base
+              md:text-lg
+              lg:absolute
+              lg:left-0
+              lg:top-[18.75rem]
+              lg:mt-0
+              lg:w-[40.0625rem]
+              lg:text-xl
+            "
+          >
             At Wiweka Management, we provide reliable accounting,
             tax, and business consulting solutions tailored to your
             business needs. Our experienced team helps you stay
@@ -92,8 +147,21 @@ export default function HomeTitle() {
 
         {/* HERO IMAGE */}
         <div
-          className="hero-image absolute bottom-[172px]
-          left-[910px] z-0"
+          className="
+            relative
+            z-0
+            mx-auto
+            mt-10
+            w-full
+            max-w-[25rem]
+            sm:max-w-[27.5rem]
+            lg:absolute
+            lg:bottom-[10.75rem]
+            lg:left-[56.875rem]
+            lg:mt-0
+            lg:w-[27.4375rem]
+            lg:max-w-none
+          "
         >
           <Image
             src="/home 1.png"
@@ -101,12 +169,18 @@ export default function HomeTitle() {
             width={439}
             height={659}
             priority
-            sizes="(max-width: 768px) 90vw, 439px"
-            className="h-[659px] w-[439px] rounded-[10px]
-            object-cover shadow-[0px_4px_4px_rgba(0,0,0,0.25)]"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 80vw, 439px"
+            className="
+              h-auto
+              w-full
+              rounded-[0.625rem]
+              object-cover
+              shadow-[0_0.25rem_0.25rem_rgba(0,0,0,0.25)]
+              lg:h-[41.1875rem]
+              lg:w-[27.4375rem]
+            "
           />
         </div>
-
       </div>
     </section>
   );

@@ -1,328 +1,216 @@
+
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 
 const OurService2 = () => {
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+
+  const services = [
+    {
+      image: "/service 1.avif",
+      alt: "Accounting and Bookkeeping",
+      title: "Accounting and Bookkeeping",
+      shortDescription:
+        "Managing financial records, transactions, and accurate reports.",
+      description:
+        "We offer comprehensive accounting and bookkeeping services to help your business stay organized, accurate, and fully compliant. This service covers daily transaction recording, bank reconciliation, accounts payable and receivable management, and the preparation of monthly and annual financial reports — including balance sheets, income statements, and cash flow reports.\n\nBacked by a team experienced in handling businesses across Indonesia, you no longer need to worry about managing your own books or keeping up with Indonesian accounting standards (PSAK). We make sure every transaction is recorded correctly and your reports are always ready — whether for management review, investors, or tax purposes.",
+    },
+    {
+      image: "/service 2.avif",
+      alt: "Tax Planning and Reporting",
+      title: "Tax Planning and Reporting",
+      shortDescription:
+        "Managing tax planning, calculations, administration, and reporting.",
+      description:
+        "We offer strategic tax planning and reporting services to help your business stay compliant while minimizing unnecessary tax burdens. This service covers monthly and annual tax calculations, tax return preparation and filing, tax planning strategies tailored to your business structure, and ongoing monitoring of regulatory changes that may affect your obligations.",
+    },
+    {
+      image: "/service 3.avif",
+      alt: "Business Consulting and Audit Support",
+      title: "Business Consulting and Audit Support",
+      shortDescription:
+        "Supporting business performance, decisions, and improvements.",
+      description:
+        "We offer business consulting and audit support services to help you make sound decisions and stay prepared for every stage of your business journey. This service includes financial and operational advisory, business process improvement, financial statement review prior to audit, and direct assistance during the audit process — from document preparation to liaising with external auditors.",
+    },
+  ];
+
+  const isExpanded = activeIndex !== null;
+
   return (
     <section
       className="
         w-full
-        bg-white
-        shadow-[inset_0_0.25rem_0.375rem_0.25rem_rgba(0,0,0,0.25)]
         overflow-hidden
-
-        text-black
-        font-inter
-
-        py-10
-        sm:py-12
-        md:py-14
-        lg:py-16
-
+        bg-gradient-to-b
+        from-[#1F4287]
+        from-0%
+        via-white
+        via-[35.1%]
+        to-white
         px-4
+        py-12
         sm:px-6
+        sm:py-14
         md:px-8
+        md:py-16
         lg:px-12
+        lg:py-14
       "
     >
-      {/* CARDS */}
       <div
         className="
           mx-auto
+          flex
           w-full
-          max-w-317.5
-
-          grid
-          grid-cols-1
-          md:grid-cols-2
-          lg:grid-cols-3
-
-          gap-8
-
-          justify-items-center
+          max-w-[77.375rem]
+          flex-col
+          items-stretch
+          gap-6
+          lg:flex-row
+          lg:gap-5
         "
       >
-        {/* ACCOUNTING */}
-        <div
-          className="
-            w-full
-            max-w-67.5
-            min-h-95
+        {services.map((service, index) => {
+          const isActive = activeIndex === index;
 
-            rounded-[0.9375rem]
-            bg-darkslateblue
-
-            shadow-[0_0.25rem_0.25rem_rgba(0,0,0,0.25)]
-
-            overflow-hidden
-
-            flex
-            flex-col
-          "
-        >
-          {/* PUTIH */}
-          <div
-            className="
-              flex-1
-              bg-white/70
-
-              rounded-[0.9375rem]
-              overflow-hidden
-
-              flex
-              flex-col
-            "
-          >
-            {/* Gambar */}
-            <Image
-              src="/service 1.avif"
-              alt="Accounting and Bookkeeping"
-              width={270}
-              height={160}
-              className="
-                w-full
-                h-40
-                object-cover
-                shrink-0
-              "
-            />
-
-            {/* Content */}
+          return (
             <div
-              className="
+              key={service.title}
+              className={`
                 flex
-                flex-col
-                items-center
-                gap-3
-
-                px-4
-                pt-3.5
-                pb-4.5
-              "
+                min-w-0
+                overflow-hidden
+                rounded-[0.9375rem]
+                border
+                border-black
+                bg-gradient-to-b
+                from-[#005299]
+                from-[13.94%]
+                to-[#00AEFF]
+                text-white
+                shadow-[inset_0px_0.25rem_0.25rem_rgba(0,0,0,0.25)]
+                transition-all
+                duration-500
+                ease-in-out
+                lg:min-h-[23.75rem]
+                ${
+                  isActive
+                    ? "lg:flex-[2.2]"
+                    : isExpanded
+                      ? "lg:flex-1"
+                      : "lg:flex-1"
+                }
+              `}
             >
-              {/* Judul */}
-              <h3
-                className="
-                  text-[1rem]
-                  font-semibold
-                  leading-[1.2]
+              {isActive ? (
+                <div className="flex w-full flex-col lg:flex-row">
+                  {/* FOTO DAN JUDUL */}
+                  <div className="flex w-full shrink-0 flex-col lg:w-[42%]">
+                    <div className="relative h-[10.5rem] w-full shrink-0 lg:h-[10.5rem]">
+                      <Image
+                        src={service.image}
+                        alt={service.alt}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 30vw"
+                        className="object-cover"
+                      />
+                    </div>
 
-                  text-center
-                  text-black
-                "
-              >
-                Accounting and Bookkeeping
-              </h3>
+                    <div className="flex flex-1 items-center justify-center px-5 py-5 text-center lg:min-h-[13.25rem]">
+                      <h3 className="text-base font-medium leading-snug sm:text-lg">
+                        {service.title}
+                      </h3>
+                    </div>
+                  </div>
 
-              {/* Deskripsi */}
-              <p
-                className="
-                  text-[0.8125rem]
-                  font-semibold
-                  leading-normal
+                  {/* PENJELASAN LENGKAP */}
+                  <div
+                    className="
+                      flex
+                      flex-1
+                      flex-col
+                      justify-center
+                      border-t
+                      border-white/30
+                      px-6
+                      py-7
+                      lg:border-l
+                      lg:border-t-0
+                      lg:px-7
+                    "
+                  >
+                    <p className="whitespace-pre-line text-sm font-medium leading-[1.8] sm:text-base">
+                      {service.description}
+                    </p>
 
-                  text-center
-                  text-black
-                "
-              >
-                We provide professional accounting and bookkeeping services to
-                help businesses manage financial records, monitor transactions,
-                and prepare accurate financial reports.
-              </p>
+                    <button
+                      type="button"
+                      onClick={() => setActiveIndex(null)}
+                      className="
+                        mt-7
+                        self-start
+                        text-sm
+                        font-semibold
+                        underline
+                        underline-offset-4
+                        transition
+                        hover:text-[#E8E085]
+                      "
+                    >
+                      Close
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div className="flex w-full flex-col">
+                  {/* FOTO */}
+                  <div className="relative h-[10.5rem] w-full shrink-0">
+                    <Image
+                      src={service.image}
+                      alt={service.alt}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 25vw"
+                      className="object-cover"
+                    />
+                  </div>
+
+                  {/* JUDUL DAN DESKRIPSI */}
+                  <div className="flex flex-1 flex-col items-center px-4 py-5 text-center">
+                    <h3 className="text-base font-medium leading-snug sm:text-lg">
+                      {service.title}
+                    </h3>
+
+                    {!isExpanded && (
+                      <p className="mt-4 text-xs font-medium leading-relaxed text-white/90 sm:text-sm">
+                        {service.shortDescription}
+                      </p>
+                    )}
+
+                    {/* TOMBOL READ MORE */}
+                    <button
+                      type="button"
+                      onClick={() => setActiveIndex(index)}
+                      className="
+                        mt-5
+                        text-sm
+                        font-semibold
+                        underline
+                        underline-offset-4
+                        transition
+                        hover:text-[#E8E085]
+                      "
+                    >
+                      Read more
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
-          </div>
-
-          {/* BIRU BAWAH */}
-          <div className="h-6 shrink-0 bg-darkslateblue" />
-        </div>
-
-        {/* TAX */}
-        <div
-          className="
-            w-full
-            max-w-67.5
-            min-h-95
-
-            rounded-[0.9375rem]
-            bg-darkslateblue
-
-            shadow-[0_0.25rem_0.25rem_rgba(0,0,0,0.25)]
-
-            overflow-hidden
-
-            flex
-            flex-col
-          "
-        >
-          {/* PUTIH */}
-          <div
-            className="
-              flex-1
-              bg-white/70
-
-              rounded-[0.9375rem]
-              overflow-hidden
-
-              flex
-              flex-col
-            "
-          >
-            {/* Gambar */}
-            <Image
-              src="/service 2.avif"
-              alt="Tax Planning and Reporting"
-              width={270}
-              height={153}
-              className="
-                w-full
-                h-38.25
-                object-cover
-                shrink-0
-              "
-            />
-
-            {/* Content */}
-            <div
-              className="
-                flex
-                flex-col
-                items-center
-                gap-3
-
-                px-4
-                pt-3.5
-                pb-4.5
-              "
-            >
-              {/* Judul */}
-              <h3
-                className="
-                  text-[1rem]
-                  font-semibold
-                  leading-[1.2]
-
-                  text-center
-                  text-black
-                "
-              >
-                Tax Planning and Reporting
-              </h3>
-
-              {/* Deskripsi */}
-              <p
-                className="
-                  text-[0.8125rem]
-                  font-semibold
-                  leading-normal
-
-                  text-center
-                  text-black
-                "
-              >
-                We assist businesses with tax planning, calculation,
-                administration, and reporting to help ensure that tax
-                obligations are managed properly and efficiently.
-              </p>
-            </div>
-          </div>
-
-          {/* BIRU BAWAH */}
-          <div className="h-6 shrink-0 bg-darkslateblue" />
-        </div>
-
-        {/* BUSINESS CONSULTING */}
-        <div
-          className="
-            w-full
-            max-w-67.5
-            min-h-95
-
-            rounded-[0.9375rem]
-            bg-darkslateblue
-
-            shadow-[0_0.25rem_0.25rem_rgba(0,0,0,0.25)]
-
-            overflow-hidden
-
-            flex
-            flex-col
-          "
-        >
-          {/* PUTIH */}
-          <div
-            className="
-              flex-1
-              bg-white/70
-
-              rounded-[0.9375rem]
-              overflow-hidden
-
-              flex
-              flex-col
-            "
-          >
-            {/* Gambar */}
-            <Image
-              src="/service 3.avif"
-              alt="Business Consulting and Audit Support"
-              width={270}
-              height={153}
-              className="
-                w-full
-                h-38.25
-                object-cover
-                shrink-0
-              "
-            />
-
-            {/* Content */}
-            <div
-              className="
-                flex
-                flex-col
-                items-center
-                gap-3
-
-                px-4
-                pt-3.5
-                pb-4.5
-              "
-            >
-              {/* Judul */}
-              <h3
-                className="
-                  text-[1rem]
-                  font-semibold
-                  leading-[1.2]
-
-                  text-center
-                  text-black
-                "
-              >
-                Business Consulting and
-                <br />
-                Audit Support
-              </h3>
-
-              {/* Deskripsi */}
-              <p
-                className="
-                  text-[0.8125rem]
-                  font-semibold
-                  leading-normal
-
-                  text-center
-                  text-black
-                "
-              >
-                We provide professional business consultation and audit
-                support to help companies improve performance, make informed
-                decisions, and overcome business challenges.
-              </p>
-            </div>
-          </div>
-
-          {/* BIRU BAWAH */}
-          <div className="h-6 shrink-0 bg-darkslateblue" />
-        </div>
+          );
+        })}
       </div>
     </section>
   );
