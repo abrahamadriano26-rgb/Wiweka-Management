@@ -123,7 +123,7 @@ const About2 = () => {
                   sm:flex-row
                   sm:items-center
                   sm:gap-5
-                  drop-shadow-[0px_0.125rem_0.25rem_rgba(0,0,0,0.25)]
+                  drop-shadow-[0px_0.125rem_0.25rem_rgba(0,0,0,0.20)]
                 "
               >
                 {/* PERIOD */}

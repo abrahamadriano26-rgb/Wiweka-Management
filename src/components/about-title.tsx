@@ -56,14 +56,14 @@ export default function AboutTitle() {
         {/* Small label */}
         <span
           className="
-            mb-5
+            mb-1
             inline-flex
             items-center
             gap-3
             rounded-full
-            px-4
+            px-16
             py-2
-            text-sm
+            text-base
             font-bold
             tracking-wide
             text-white

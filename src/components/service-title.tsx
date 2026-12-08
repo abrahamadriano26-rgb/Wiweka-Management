@@ -34,6 +34,7 @@ const OurServiceTitle = () => {
           font-bold
           leading-[1.1]
           [text-shadow:0_0.25rem_0.25rem_rgba(0,0,0,0.25)]
+          
           sm:text-[2.5rem]
           md:text-[2.8125rem]
           lg:text-[4rem]
@@ -42,22 +43,6 @@ const OurServiceTitle = () => {
         OUR SERVICE
       </h1>
 
-      {/* GARIS */}
-      <div
-        className="
-          mt-6
-          h-[0.0625rem]
-          w-[8.75rem]
-          bg-white
-          opacity-80
-          sm:mt-7
-          sm:w-[10rem]
-          md:mt-8
-          md:w-[11.25rem]
-          lg:mt-[2.125rem]
-          lg:w-[12.5rem]
-        "
-      />
 
       {/* DESKRIPSI */}
       <p

@@ -175,7 +175,7 @@ export default function HomeTitle() {
               w-full
               rounded-[0.625rem]
               object-cover
-              shadow-[0_0.25rem_0.25rem_rgba(0,0,0,0.25)]
+              drop-shadow[0_0.25rem_0.25rem_rgba(0,0,0,0.25)]
               lg:h-[41.1875rem]
               lg:w-[27.4375rem]
             "
