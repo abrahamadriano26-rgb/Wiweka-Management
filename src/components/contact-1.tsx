@@ -11,7 +11,7 @@ const ContactUs1 = () => {
         items-center
         justify-center
         overflow-hidden
-        bg-[linear-gradient(29.51deg,#FFFFFF_82.69%,#7DDFE5)]
+        bg-white
         px-4
         py-12
         font-inter
@@ -209,6 +209,7 @@ const ContactUs1 = () => {
               name="name"
               type="text"
               placeholder="Your name"
+              required
               className="
                 h-[2.6875rem]
                 w-full
@@ -236,6 +237,7 @@ const ContactUs1 = () => {
               name="email"
               type="email"
               placeholder="Your email address"
+              required
               className="
                 h-[2.6875rem]
                 w-full
@@ -262,6 +264,7 @@ const ContactUs1 = () => {
               id="contact-message"
               name="message"
               placeholder="Enter your message"
+              required
               className="
                 min-h-[8.75rem]
                 w-full
@@ -278,6 +281,35 @@ const ContactUs1 = () => {
                 focus:ring-[#2C44CA]/40
               "
             />
+
+            {/* SUBMIT BUTTON */}
+            <button
+              type="submit"
+              className="
+                mt-7
+                flex
+                h-[2.875rem]
+                w-full
+                items-center
+                justify-center
+                rounded-[0.625rem]
+                bg-[#2C44CA]
+                px-5
+                text-sm
+                font-semibold
+                text-white
+                shadow-md
+                transition-all
+                duration-300
+                hover:bg-[#243BAA]
+                hover:shadow-lg
+                active:scale-[0.98]
+                disabled:cursor-not-allowed
+                disabled:opacity-60
+              "
+            >
+              Send Message
+            </button>
           </form>
         </div>
       </div>

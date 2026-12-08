@@ -1,3 +1,4 @@
+
 const ContactUs2 = () => {
   return (
     <section
@@ -5,20 +6,24 @@ const ContactUs2 = () => {
         relative
         isolate
         flex
-        min-h-[58.125rem]
+        min-h-0
         w-full
         flex-col
         items-center
         overflow-hidden
         bg-white
-        px-4
-        py-[3.6875rem]
-        sm:px-8
-        md:px-12
-        lg:px-20
+        px-[1.375rem]
+        py-[2.875rem]
         font-inter
         text-black
         shadow-[0_0.625rem_2.5rem_rgba(0,0,0,0.25)]
+        sm:px-8
+        sm:py-12
+        md:px-12
+        md:py-14
+        lg:min-h-[58.125rem]
+        lg:px-20
+        lg:py-[3.6875rem]
       "
     >
       {/* Title */}
@@ -28,10 +33,11 @@ const ContactUs2 = () => {
           z-10
           m-0
           text-center
-          text-[2rem]
+          text-[clamp(2rem,6.8vw,2.375rem)]
           font-semibold
           leading-tight
-          sm:text-[2.5rem]
+          sm:text-[2.25rem]
+          md:text-[2.5rem]
         "
       >
         <span>Find </span>
@@ -44,14 +50,18 @@ const ContactUs2 = () => {
         className="
           relative
           z-10
-          mt-[1.5rem]
+          mt-[1.125rem]
+          w-full
           max-w-[48rem]
           text-center
-          text-[0.8125rem]
+          text-[clamp(1rem,3.7vw,1.25rem)]
           font-light
-          leading-relaxed
+          leading-[1.3]
           text-gray-600
+          sm:mt-5
           sm:text-sm
+          sm:leading-relaxed
+          md:mt-[1.5rem]
         "
       >
         Drop by for a face-to-face consultation. Book a time in advance
@@ -63,17 +73,21 @@ const ContactUs2 = () => {
         className="
           relative
           z-10
-          mt-[2.5rem]
-          h-[20rem]
+          mt-[1.375rem]
+          h-[clamp(15rem,47vw,16.125rem)]
           w-full
           max-w-[80rem]
           overflow-hidden
-          rounded-[0.625rem]
+          rounded-[0.125rem]
           border
           border-gray-200
           shadow-[0_0.25rem_1rem_rgba(0,0,0,0.1)]
-          sm:h-[28rem]
-          md:h-[34rem]
+          sm:mt-8
+          sm:h-[24rem]
+          sm:rounded-[0.625rem]
+          md:mt-9
+          md:h-[30rem]
+          lg:mt-[2.5rem]
           lg:h-[40.5625rem]
         "
       >

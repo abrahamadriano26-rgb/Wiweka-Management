@@ -10,7 +10,7 @@ const ContactTitle = () => {
         items-center
         overflow-hidden
         rounded-[0.3125rem]
-        bg-[linear-gradient(105deg,#FFFFFF_0%,#FFFFFF_35%,#70DDE5_68%,#00C3D0_100%)]
+        bg-[radial-gradient(ellipse_35rem_28rem_at_100%_0%,#00C3D0_1.44%,#70DDE5_61.37%,#FFFFFF_100%)]
         px-5
         py-14
         font-inter
