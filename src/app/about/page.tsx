@@ -1,6 +1,6 @@
-import AboutTitle from "@/components/about-title";
-import About2 from "@/components/about-2";
-import About3 from "@/components/about-3";
+import AboutTitle from "@/components/library/about-title";
+import About2 from "@/components/library/about-2";
+import About3 from "@/components/library/about-3";
 export default function About() {
   return (
     <>

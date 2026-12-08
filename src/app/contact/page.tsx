@@ -1,8 +1,8 @@
 
-import ContactUs1 from "@/components/contact-1";
-import ContactUs2 from "@/components/contact-2";
-import ContactTitle from "@/components/contact-title";
-import WhatsappButton from "@/components/wa-button";
+import ContactUs1 from "@/components/library/contact-1";
+import ContactUs2 from "@/components/library/contact-2";
+import ContactTitle from "@/components/library/contact-title";
+import WhatsappButton from "@/components/library/wa-button";
 export default function Contact() {
   return (
     <>

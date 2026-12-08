@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import Navbar from "@/components/navbar";
-import Footer from "@/components/footer";
+import Navbar from "@/components/library/navbar";
+import Footer from "@/components/library/footer";
 
 export const metadata: Metadata = {
   title: "Wiweka Management",

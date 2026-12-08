@@ -1,6 +1,6 @@
-import OurServiceTitle from "@/components/service-title";
-import OurService2 from "@/components/service-2";
-import OurService3 from "@/components/service-3";
+import OurServiceTitle from "@/components/library/service-title";
+import OurService2 from "@/components/library/service-2";
+import OurService3 from "@/components/library/service-3";
 
 export default function OurServicePage() {
   return (
