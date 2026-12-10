@@ -19,13 +19,17 @@
   ----------------------------------------- */
 
   --color-white: #ffffff;
+  --color-black: #000000;
 
 
   /* -----------------------------------------
-     NAVBAR
+     BRAND & NAVBAR
   ----------------------------------------- */
 
+  --color-royalblue: #3755ba;
+  --color-ghostwhite: #f2f2f7;
   --color-slateblue: #2c44ca;
+  --color-dodgerblue: #0088ff;
 
 
   /* -----------------------------------------
@@ -65,10 +69,37 @@
 
 
   /* -----------------------------------------
+     LOGIN COLORS
+  ----------------------------------------- */
+
+  --color-login-gray: #6b7280;
+  --color-gray-100: #1a1a1a;
+  --color-gray-200: rgba(0, 0, 0, 0);
+  --color-darkgray: #adaebc;
+  --color-gainsboro: #e0dfdf;
+
+
+  /* -----------------------------------------
+     SERVICE & REVIEW COLORS
+  ----------------------------------------- */
+
+  --color-silver: #b9b9b9;
+  --color-lightgray: #d1d1d1;
+
+  --color-mediumaquamarine: rgba(22, 192, 152, 0.38);
+  --color-mediumseagreen: #00b087;
+  --color-seagreen: #008767;
+
+  --color-pink: #ffc5c5;
+  --color-red: #df0404;
+
+
+  /* -----------------------------------------
      FONT FAMILY
   ----------------------------------------- */
 
   --font-inter: "Inter", sans-serif;
+  --font-poppins: "Poppins", sans-serif;
   --font-sf-pro: "SF Pro", sans-serif;
 
 
@@ -78,6 +109,8 @@
 
   --text-num-12: 0.75rem;
   --text-num-13: 0.8125rem;
+  --text-num-14: 0.875rem;
+  --text-num-16: 1rem;
 
 
   /* -----------------------------------------
@@ -86,6 +119,28 @@
 
   --leading-num-18: 1.125rem;
   --leading-num-20: 1.25rem;
+
+
+  /* -----------------------------------------
+     BORDER RADIUS
+  ----------------------------------------- */
+
+  --radius-num-10: 10px;
+  --radius-num-4: 4px;
+
+
+  /* -----------------------------------------
+     SPACING
+  ----------------------------------------- */
+
+  --spacing-num-1: 1px;
+  --spacing-num-10: 10px;
+  --spacing-num-11: 11px;
+  --spacing-num-12: 12px;
+
+  --spacing-num-50: 50px;
+  --spacing-num-180: 180px;
+  --spacing-num-223_2: 223.2px;
 
 }
 
@@ -106,9 +161,18 @@
     scroll-behavior: smooth;
   }
 
+  html,
   body {
-    @apply m-0 leading-normal;
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+  }
+
+  body {
     font-family: var(--font-inter);
+    line-height: normal;
+    color: var(--color-black);
+    background-color: var(--color-white);
   }
 
   button,
@@ -116,17 +180,53 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+  }
+
+  img {
+    max-width: 100%;
+  }
+
 }
 
 
 /* =========================================
-   3. CUSTOMER REVIEW
+   3. FONT SETTINGS
+========================================= */
+
+.font-inter {
+  font-family: var(--font-inter);
+}
+
+.font-poppins {
+  font-family: var(--font-poppins);
+}
+
+.font-sf-pro {
+  font-family: var(--font-sf-pro);
+}
+
+
+/* =========================================
+   4. CUSTOMER REVIEW
 ========================================= */
 
 /* Section background */
 
 .customer-review-section {
-  background-color: #0a205f;
+  background-color: var(--color-midnightblue);
 }
 
 
@@ -148,13 +248,26 @@
 
 
 /* =========================================
-   4. RESPONSIVE CUSTOMER REVIEW
+   5. RESPONSIVE CUSTOMER REVIEW
 ========================================= */
 
 @media (max-width: 640px) {
 
   .customer-review-card {
     padding: 1.25rem;
+  }
+
+}
+
+
+/* =========================================
+   6. ADDITIONAL UTILITIES
+========================================= */
+
+@layer utilities {
+
+  .text-balance {
+    text-wrap: balance;
   }
 
 }
