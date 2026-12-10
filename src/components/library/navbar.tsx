@@ -37,6 +37,8 @@ const Navbar = () => {
           md:px-12
           lg:min-h-[5.375rem]
           lg:px-20
+          max-w-[90rem]
+          mx-auto
         "
       >
         {/* LOGO */}

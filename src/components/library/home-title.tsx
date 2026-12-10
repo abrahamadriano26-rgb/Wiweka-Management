@@ -27,7 +27,6 @@ export default function HomeTitle() {
         w-full
         overflow-hidden
         bg-[radial-gradient(circle_at_center,#1E5AB8,#143E8E_50%,#0A205F)]
-
       "
     >
       <div
@@ -45,10 +44,12 @@ export default function HomeTitle() {
           md:px-12
           lg:min-h-[56.625rem]
           lg:flex-row
-          lg:items-start
-          lg:px-20
-          lg:pb-0
-          lg:pt-0
+          lg:items-center
+          lg:justify-between
+          lg:gap-8
+          lg:px-12
+          lg:py-20
+          xl:px-20
         "
       >
         {/* HERO CONTENT */}
@@ -57,10 +58,8 @@ export default function HomeTitle() {
             relative
             z-10
             w-full
-            lg:absolute
-            lg:left-[5rem]
-            lg:top-[16.9375rem]
-            lg:w-[56.25rem]
+            lg:max-w-[55%]
+            xl:max-w-[56.25rem]
           "
         >
           {/* HERO TITLE */}
@@ -74,13 +73,14 @@ export default function HomeTitle() {
               [filter:drop-shadow(0_0.25rem_0.25rem_rgba(0,0,0,0.25))]
               sm:text-[2.75rem]
               md:text-[3.25rem]
-              lg:text-[3.375rem]
+              lg:text-[2.75rem]
+              xl:text-[3.375rem]
             "
           >
             {titleLines.map((line, lineIndex) => (
               <span
                 key={lineIndex}
-                className="block whitespace-normal lg:whitespace-nowrap"
+                className="block whitespace-normal xl:whitespace-nowrap"
               >
                 {line.map((segment, segmentIndex) => (
                   <span
@@ -130,12 +130,9 @@ export default function HomeTitle() {
               text-lavender
               sm:text-base
               md:text-lg
-              lg:absolute
-              lg:left-0
-              lg:top-[18.75rem]
-              lg:mt-0
-              lg:w-[40.0625rem]
-              lg:text-xl
+              lg:mt-8
+              lg:text-lg
+              xl:text-xl
             "
           >
             At Wiweka Management, we provide reliable accounting,
@@ -156,29 +153,26 @@ export default function HomeTitle() {
             w-full
             max-w-[25rem]
             sm:max-w-[27.5rem]
-            lg:absolute
-            lg:bottom-[10.75rem]
-            lg:left-[56.875rem]
+            lg:mx-0
             lg:mt-0
-            lg:w-[27.4375rem]
-            lg:max-w-none
+            lg:w-[40%]
+            lg:max-w-[27.4375rem]
+            lg:shrink-0
           "
         >
           <Image
             src="/home 1.png"
             alt="Wiweka Management accounting services"
-            width={380}
-            height={570}
+            width={439}
+            height={659}
             priority
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 80vw, 439px"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 45vw, 439px"
             className="
               h-auto
               w-full
               rounded-[0.625rem]
               object-cover
-              drop-shadow[0_0.25rem_0.25rem_rgba(0,0,0,0.25)]
-              lg:h-[41.1875rem]
-              lg:w-[27.4375rem]
+              [filter:drop-shadow(0_0.25rem_0.25rem_rgba(0,0,0,0.25))]
             "
           />
         </div>

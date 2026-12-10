@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -9,7 +8,7 @@ const OurService2 = () => {
 
   const services = [
     {
-      image: "/service 1.avif",
+      image: "/service 1.png",
       alt: "Accounting and Bookkeeping",
       title: "Accounting and Bookkeeping",
       shortDescription:
@@ -18,7 +17,7 @@ const OurService2 = () => {
         "We offer comprehensive accounting and bookkeeping services to help your business stay organized, accurate, and fully compliant. This service covers daily transaction recording, bank reconciliation, accounts payable and receivable management, and the preparation of monthly and annual financial reports — including balance sheets, income statements, and cash flow reports.\n\nBacked by a team experienced in handling businesses across Indonesia, you no longer need to worry about managing your own books or keeping up with Indonesian accounting standards (PSAK). We make sure every transaction is recorded correctly and your reports are always ready — whether for management review, investors, or tax purposes.",
     },
     {
-      image: "/service 2.avif",
+      image: "/service 2.png",
       alt: "Tax Planning and Reporting",
       title: "Tax Planning and Reporting",
       shortDescription:
@@ -27,7 +26,7 @@ const OurService2 = () => {
         "We offer strategic tax planning and reporting services to help your business stay compliant while minimizing unnecessary tax burdens. This service covers monthly and annual tax calculations, tax return preparation and filing, tax planning strategies tailored to your business structure, and ongoing monitoring of regulatory changes that may affect your obligations.",
     },
     {
-      image: "/service 3.avif",
+      image: "/service 3.png",
       alt: "Business Consulting and Audit Support",
       title: "Business Consulting and Audit Support",
       shortDescription:
@@ -81,7 +80,9 @@ const OurService2 = () => {
               key={service.title}
               className={`
                 flex
+                w-full
                 min-w-0
+                flex-col
                 overflow-hidden
                 rounded-[0.9375rem]
                 border
@@ -106,16 +107,17 @@ const OurService2 = () => {
               `}
             >
               {isActive ? (
-                <div className="flex w-full flex-col lg:flex-row">
+                <div className="flex w-full flex-1 flex-col lg:flex-row">
                   {/* FOTO DAN JUDUL */}
                   <div className="flex w-full shrink-0 flex-col lg:w-[42%]">
-                    <div className="relative h-[10.5rem] w-full shrink-0 lg:h-[10.5rem]">
+                    <div className="relative aspect-[16/9] w-full shrink-0 overflow-hidden sm:aspect-[2/1] lg:aspect-auto lg:h-[10.5rem]">
                       <Image
                         src={service.image}
                         alt={service.alt}
                         fill
-                        sizes="(max-width: 1024px) 100vw, 30vw"
-                        className="object-cover"
+                        unoptimized
+                        sizes="(max-width: 1024px) 100vw, 35vw"
+                        className="object-cover object-center"
                       />
                     </div>
 
@@ -165,15 +167,16 @@ const OurService2 = () => {
                   </div>
                 </div>
               ) : (
-                <div className="flex w-full flex-col">
+                <div className="flex w-full flex-1 flex-col">
                   {/* FOTO */}
-                  <div className="relative h-[10.5rem] w-full shrink-0">
+                  <div className="relative aspect-[16/9] w-full shrink-0 overflow-hidden sm:aspect-[2/1] lg:aspect-auto lg:h-[10.5rem]">
                     <Image
                       src={service.image}
                       alt={service.alt}
                       fill
-                      sizes="(max-width: 1024px) 100vw, 25vw"
-                      className="object-cover"
+                      unoptimized
+                      sizes="(max-width: 1024px) 100vw, 33vw"
+                      className="object-cover object-center"
                     />
                   </div>
 
@@ -194,7 +197,8 @@ const OurService2 = () => {
                       type="button"
                       onClick={() => setActiveIndex(index)}
                       className="
-                        mt-5
+                        mt-auto
+                        pt-5
                         text-sm
                         font-semibold
                         underline

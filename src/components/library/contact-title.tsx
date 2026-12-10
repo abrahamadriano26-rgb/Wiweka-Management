@@ -11,7 +11,8 @@ const ContactTitle = () => {
         overflow-hidden
         rounded-[0.3125rem]
         bg-[linear-gradient(204deg,#00C3D0_0%,#FFFFFF_85%)]
-
+        mx-auto
+        max-w-[90rem]
         px-5
         py-14
         font-inter
