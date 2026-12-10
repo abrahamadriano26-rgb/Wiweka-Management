@@ -5,17 +5,18 @@ const ContactTitle = () => {
       className="
         relative
         flex
-        min-h-[32.125rem]
+        min-h-[10rem]
         w-full
         items-center
         overflow-hidden
         rounded-[0.3125rem]
-        bg-[radial-gradient(ellipse_35rem_28rem_at_100%_0%,#00C3D0_1.44%,#70DDE5_61.37%,#FFFFFF_100%)]
+        bg-[linear-gradient(204deg,#00C3D0_0%,#FFFFFF_85%)]
+
         px-5
         py-14
         font-inter
         text-left
-        text-[#2C44CA]
+        text-[#2945C5]
         sm:px-8
         sm:py-16
         md:px-12
@@ -117,7 +118,7 @@ const ContactTitle = () => {
           Let&apos;s talk about
           <br />
           your{" "}
-          <span className="text-[#2C44CA]">
+          <span className="text-[#2945C5">
             business.
           </span>
         </h1>

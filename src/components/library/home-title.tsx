@@ -26,7 +26,8 @@ export default function HomeTitle() {
         relative
         w-full
         overflow-hidden
-        bg-[linear-gradient(90.06deg,#0a205f,#154999_99.5%,#d9d9d9)]
+        bg-[radial-gradient(circle_at_center,#1E5AB8,#143E8E_50%,#0A205F)]
+
       "
     >
       <div
@@ -166,8 +167,8 @@ export default function HomeTitle() {
           <Image
             src="/home 1.png"
             alt="Wiweka Management accounting services"
-            width={439}
-            height={659}
+            width={380}
+            height={570}
             priority
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 80vw, 439px"
             className="

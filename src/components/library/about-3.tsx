@@ -51,12 +51,12 @@ const About3 = () => {
               className="relative flex min-h-[12.25rem] flex-col rounded-[0.9375rem] bg-white px-6 pb-6 pt-5 text-black shadow-[0px_0.25rem_0.25rem_rgba(0,0,0,0.25)] transition duration-300 hover:-translate-y-1 hover:shadow-[0px_0.5rem_0.9375rem_rgba(0,0,0,0.25)]"
             >
               {/* CONTENT */} 
-              <div className="mt-7">
+              <div className="mt-10">
                 <h3 className="text-sm font-semibold drop-shadow-[0px_0.25rem_0.25rem_rgba(0,0,0,0.25)] sm:text-base">
                   {feature.title}
                 </h3>
 
-                <p className="mt-3 text-xs font-medium leading-relaxed text-[#4A4A4A] drop-shadow-[0px_0.125rem_0.25rem_rgba(0,0,0,0.25)]">
+                <p className="mt-1   text-xs font-medium leading-relaxed text-[#4A4A4A] drop-shadow-[0px_0.125rem_0.25rem_rgba(0,0,0,0.25)]">
                   {feature.description}
                 </p>
               </div>

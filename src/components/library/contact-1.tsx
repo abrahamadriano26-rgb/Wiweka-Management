@@ -28,7 +28,7 @@ const ContactUs1 = () => {
           w-full
           max-w-[75rem]
           grid-cols-1
-          gap-8
+          gap-17
           lg:grid-cols-[500fr_531fr]
           lg:gap-[3rem]
           xl:gap-[4rem]
