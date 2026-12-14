@@ -1,14 +1,10 @@
 
-"use client";
-
 import LoginForm from "@/components/admin/login";
 
-export default function HomePage() {
-  const handleLoginSuccess = () => {
-    window.location.href = "/service";
-  };
-
+export default function LoginPage() {
   return (
-    <LoginForm onLoginSuccess={handleLoginSuccess} />
+    <div className="min-h-screen">
+      <LoginForm />
+    </div>
   );
 }

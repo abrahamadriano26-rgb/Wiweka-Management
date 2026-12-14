@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import "./globals.css";
+import "./globals.css"; 
 import Navbar from "@/components/library/navbar";
 import Footer from "@/components/library/footer";
+import LayoutWrapper from "@/components/library/layout-wrapper";
 
 export const metadata: Metadata = {
   title: "Wiweka Management",
@@ -17,13 +18,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="min-h-full flex flex-col">
-        <Navbar />
-
-        <main className="pt-21.5">
-          {children}
-        </main>
-
-        <Footer />
+        <LayoutWrapper>{children}</LayoutWrapper>
       </body>
     </html>
   );

@@ -14,46 +14,46 @@
 
 @theme {
 
-  /* -----------------------------------------
-     GENERAL
-  ----------------------------------------- */
-
+  /* GENERAL */
   --color-white: #ffffff;
   --color-black: #000000;
 
 
-  /* -----------------------------------------
-     BRAND & NAVBAR
-  ----------------------------------------- */
-
+  /* BRAND & NAVBAR */
   --color-royalblue: #3755ba;
   --color-ghostwhite: #f2f2f7;
   --color-slateblue: #2c44ca;
   --color-dodgerblue: #0088ff;
 
 
-  /* -----------------------------------------
-     HOME TITLE
-  ----------------------------------------- */
+  /* ADMIN CMS - BASE COLORS */
+  --color-admin-primary: #3755ba;
+  --color-admin-secondary: #2c44ca;
+  --color-admin-background: #f2f2f7;
+  --color-admin-sidebar: #f2f2f7;
+  --color-admin-white: #ffffff;
+  --color-admin-text: #1a1a1a;
+  --color-admin-muted: #6b7280;
+  --color-admin-border: #e0dfdf;
 
+  /* ADMIN CMS - STATUS */
+  --color-admin-active: #00b087;
+  --color-admin-inactive: #df0404;
+
+
+  /* HOME TITLE */
   --color-lavender: #e8ecff;
   --color-deepskyblue: #6ebcfc;
 
 
-  /* -----------------------------------------
-     HOME SERVICE
-  ----------------------------------------- */
-
+  /* HOME SERVICE */
   --color-aliceblue: #f3f7fc;
   --color-steelblue: #17638a;
   --color-midnightblue: #0a205f;
   --color-slategray: #52617b;
 
 
-  /* -----------------------------------------
-     HOME REVIEW
-  ----------------------------------------- */
-
+  /* HOME REVIEW */
   --color-skyblue: #92e4fa;
 
   --color-lavender-100: #e0eaff;
@@ -68,10 +68,7 @@
   --color-lightblue: #c8eafb;
 
 
-  /* -----------------------------------------
-     LOGIN COLORS
-  ----------------------------------------- */
-
+  /* LOGIN COLORS */
   --color-login-gray: #6b7280;
   --color-gray-100: #1a1a1a;
   --color-gray-200: rgba(0, 0, 0, 0);
@@ -79,10 +76,7 @@
   --color-gainsboro: #e0dfdf;
 
 
-  /* -----------------------------------------
-     SERVICE & REVIEW COLORS
-  ----------------------------------------- */
-
+  /* SERVICE & REVIEW COLORS */
   --color-silver: #b9b9b9;
   --color-lightgray: #d1d1d1;
 
@@ -94,45 +88,30 @@
   --color-red: #df0404;
 
 
-  /* -----------------------------------------
-     FONT FAMILY
-  ----------------------------------------- */
-
+  /* FONT FAMILY */
   --font-inter: "Inter", sans-serif;
   --font-poppins: "Poppins", sans-serif;
   --font-sf-pro: "SF Pro", sans-serif;
 
 
-  /* -----------------------------------------
-     FONT SIZE
-  ----------------------------------------- */
-
+  /* FONT SIZE */
   --text-num-12: 0.75rem;
   --text-num-13: 0.8125rem;
   --text-num-14: 0.875rem;
   --text-num-16: 1rem;
 
 
-  /* -----------------------------------------
-     LINE HEIGHT
-  ----------------------------------------- */
-
+  /* LINE HEIGHT */
   --leading-num-18: 1.125rem;
   --leading-num-20: 1.25rem;
 
 
-  /* -----------------------------------------
-     BORDER RADIUS
-  ----------------------------------------- */
-
+  /* BORDER RADIUS */
   --radius-num-10: 10px;
   --radius-num-4: 4px;
 
 
-  /* -----------------------------------------
-     SPACING
-  ----------------------------------------- */
-
+  /* SPACING */
   --spacing-num-1: 1px;
   --spacing-num-10: 10px;
   --spacing-num-11: 11px;
@@ -223,14 +202,9 @@
    4. CUSTOMER REVIEW
 ========================================= */
 
-/* Section background */
-
 .customer-review-section {
   background-color: var(--color-midnightblue);
 }
-
-
-/* Review cards */
 
 .customer-review-card {
   min-width: 0;
@@ -238,9 +212,6 @@
   border-radius: 1rem;
   overflow: hidden;
 }
-
-
-/* Review text */
 
 .customer-review-card > p {
   width: 100%;
@@ -268,6 +239,171 @@
 
   .text-balance {
     text-wrap: balance;
+  }
+
+}
+
+
+/* =========================================
+   7. TIPTAP RICH TEXT EDITOR
+========================================= */
+
+/* EDITOR CONTAINER */
+
+.rich-text-editor {
+  width: 100%;
+  color: #1a1a1a;
+  background-color: #ffffff;
+}
+
+
+/* EDITOR CONTENT */
+
+.rich-text-editor .tiptap {
+  min-height: 220px;
+  padding: 4px;
+  outline: none;
+  line-height: 1.7;
+  font-size: 14px;
+  color: #333333;
+}
+
+
+/* PARAGRAPH */
+
+.rich-text-editor .tiptap p {
+  margin-bottom: 10px;
+}
+
+
+/* HEADING 1 */
+
+.rich-text-editor .tiptap h1 {
+  font-size: 1.8rem;
+  font-weight: bold;
+  line-height: 1.3;
+  margin-bottom: 12px;
+}
+
+
+/* HEADING 2 */
+
+.rich-text-editor .tiptap h2 {
+  font-size: 1.4rem;
+  font-weight: bold;
+  line-height: 1.4;
+  margin-bottom: 10px;
+}
+
+
+/* HEADING 3 */
+
+.rich-text-editor .tiptap h3 {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+
+/* BULLET LIST */
+
+.rich-text-editor .tiptap ul {
+  list-style-type: disc;
+  padding-left: 25px;
+  margin-bottom: 10px;
+}
+
+
+/* NUMBERED LIST */
+
+.rich-text-editor .tiptap ol {
+  list-style-type: decimal;
+  padding-left: 25px;
+  margin-bottom: 10px;
+}
+
+
+/* LIST ITEM */
+
+.rich-text-editor .tiptap li {
+  margin-bottom: 4px;
+}
+
+
+/* BOLD */
+
+.rich-text-editor .tiptap strong {
+  font-weight: bold;
+}
+
+
+/* ITALIC */
+
+.rich-text-editor .tiptap em {
+  font-style: italic;
+}
+
+
+/* UNDERLINE */
+
+.rich-text-editor .tiptap u {
+  text-decoration: underline;
+}
+
+
+/* LINK */
+
+.rich-text-editor .tiptap a {
+  color: #3755ba;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+
+/* EDITOR PLACEHOLDER */
+
+.rich-text-editor .tiptap p.is-editor-empty:first-child::before {
+  color: #999999;
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+
+/* EDITOR FOCUS */
+
+.rich-text-editor .tiptap:focus {
+  outline: none;
+}
+
+
+/* EDITOR BLOCKQUOTE */
+
+.rich-text-editor .tiptap blockquote {
+  border-left: 3px solid #3755ba;
+  padding-left: 12px;
+  margin: 12px 0;
+  color: #666666;
+}
+
+
+/* EDITOR HORIZONTAL RULE */
+
+.rich-text-editor .tiptap hr {
+  border: none;
+  border-top: 1px solid #dddddd;
+  margin: 16px 0;
+}
+
+
+/* EDITOR RESPONSIVE */
+
+@media (max-width: 640px) {
+
+  .rich-text-editor .tiptap {
+    min-height: 180px;
+    font-size: 13px;
   }
 
 }

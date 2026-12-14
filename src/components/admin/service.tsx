@@ -2,8 +2,6 @@
 "use client";
 
 import { useState } from "react";
-import type { FormEvent } from "react";
-import SideBar from "./sidebar";
 
 type ServiceItem = {
   id: number;
@@ -21,7 +19,7 @@ const initialServices: ServiceItem[] = [
     shortText:
       "We help businesses manage financial records, transactions, and accurate financial reports.",
     longText:
-      "We offer comprehensive accounting and bookkeeping services to help your business stay organized, accurate, and fully compliant. This service covers daily transaction recording, bank reconciliation, accounts payable and receivable management, and the preparation of monthly and annual financial reports — including balance sheets, income statements, and cash flow reports.\n\nBacked by a team experienced in handling businesses across Indonesia, you no longer need to worry about managing your own books or keeping up with Indonesian accounting standards (PSAK). We make sure every transaction is recorded correctly and your reports are always ready — whether for management review, investors, or tax purposes.",
+      "We offer comprehensive accounting and bookkeeping services to help your business stay organized, accurate, and fully compliant. This service covers daily transaction recording, bank reconciliation, accounts payable and receivable management, and preparation of financial reports.",
     action: "Publish",
     status: "Active",
   },
@@ -31,7 +29,7 @@ const initialServices: ServiceItem[] = [
     shortText:
       "We assist with tax planning, calculation, administration, and reporting.",
     longText:
-      "We offer strategic tax planning and reporting services to help your business stay compliant while minimizing unnecessary tax burdens. This service covers monthly and annual tax calculations, tax return preparation and filing, tax planning strategies tailored to your business structure, and ongoing monitoring of regulatory changes that may affect your obligations.",
+      "We offer strategic tax planning and reporting services to help your business stay compliant while minimizing unnecessary tax burdens.",
     action: "Draft",
     status: "Inactive",
   },
@@ -41,7 +39,7 @@ const initialServices: ServiceItem[] = [
     shortText:
       "We help businesses improve performance, make informed decisions, and overcome challenges.",
     longText:
-      "We offer business consulting and audit support services to help you make sound decisions and stay prepared for every stage of your business journey. This service includes financial and operational advisory, business process improvement, financial statement review prior to audit, and direct assistance during the audit process — from document preparation to liaising with external auditors.",
+      "We offer business consulting and audit support services to help you make sound decisions and stay prepared for every stage of your business journey.",
     action: "Publish",
     status: "Active",
   },
@@ -50,24 +48,21 @@ const initialServices: ServiceItem[] = [
     title: "Why choose Wiweka Management?",
     shortText:
       "We provide professional, reliable, and personalized business solutions to support your company's sustainable growth.",
-    longText: "",
+    longText: "-",
     action: "Draft",
     status: "Inactive",
   },
 ];
 
-const ServiceDashboard = () => {
+export default function ServiceDashboard() {
   const [services, setServices] = useState<ServiceItem[]>(initialServices);
 
-  const [showModal, setShowModal] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [title, setTitle] = useState("");
+  const [shortText, setShortText] = useState("");
+  const [longText, setLongText] = useState("");
 
-  const [newService, setNewService] = useState({
-    title: "",
-    shortText: "",
-    longText: "",
-  });
-
-  // PUBLISH / DRAFT
+  // Publish dan Draft
   const handleAction = (
     id: number,
     action: "Publish" | "Draft"
@@ -85,349 +80,232 @@ const ServiceDashboard = () => {
     );
   };
 
-  // ADD SERVICE
-  const handleAddService = (e: FormEvent<HTMLFormElement>) => {
+  // Tambah Service
+  const handleAddService = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    const service: ServiceItem = {
+    if (!title.trim() || !shortText.trim()) return;
+
+    const newService: ServiceItem = {
       id: Date.now(),
-      title: newService.title,
-      shortText: newService.shortText,
-      longText: newService.longText,
+      title: title.trim(),
+      shortText: shortText.trim(),
+      longText: longText.trim() || "-",
       action: "Draft",
       status: "Inactive",
     };
 
-    setServices((prev) => [...prev, service]);
+    setServices((prev) => [...prev, newService]);
 
-    setNewService({
-      title: "",
-      shortText: "",
-      longText: "",
-    });
-
-    setShowModal(false);
+    setTitle("");
+    setShortText("");
+    setLongText("");
+    setIsModalOpen(false);
   };
 
   return (
-    <div className="min-h-screen bg-royalblue font-inter">
+    <div className="min-h-screen bg-royalblue font-inter text-black">
+      <main className="min-w-0 overflow-x-auto p-6 md:p-10">
+        <div className="mx-auto w-full max-w-[1123px] pt-10">
 
-      {/* SIDEBAR */}
-      <SideBar />
-
-      {/* MAIN CONTENT */}
-      <main className="ml-[15rem] min-h-screen px-6 pb-10 pt-[6.875rem]">
-
-        <div className="mx-auto w-full max-w-[70.188rem]">
-
-          {/* ADD BUTTON */}
-          <div className="mb-6 flex items-center justify-between">
-
-            <h1 className="text-xl font-semibold text-white">
-              Service Management
-            </h1>
-
+          {/* Add Button */}
+          <div className="mb-4 flex justify-start">
             <button
               type="button"
-              onClick={() => setShowModal(true)}
-              className="
-                flex h-[1.875rem] items-center justify-center
-                gap-2 rounded-lg bg-dodgerblue
-                px-4 text-xs font-medium text-white
-                transition hover:bg-royalblue
-              "
+              onClick={() => setIsModalOpen(true)}
+              className="flex items-center gap-2 rounded-lg bg-[#0088ff] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#0074dc]"
             >
-              <span>Add</span>
-              <span className="text-base">+</span>
+              Add <span className="text-lg leading-none">+</span>
             </button>
-
           </div>
 
           {/* SERVICE TABLE */}
-          <div className="w-full overflow-hidden rounded-md border border-[#cbd5e1] bg-white shadow-sm">
+          <div className="overflow-hidden rounded border border-silver bg-white shadow-sm">
+            <table className="w-full min-w-[850px] table-fixed border-collapse text-left">
+              <thead>
+                <tr className="bg-[#f2f2f2] text-xs font-semibold text-black">
+                  <th className="w-[19%] border border-silver px-4 py-3.5">
+                    Title
+                  </th>
+                  <th className="w-[21%] border border-silver px-4 py-3.5">
+                    Short Text
+                  </th>
+                  <th className="w-[32%] border border-silver px-4 py-3.5">
+                    Long Text
+                  </th>
+                  <th className="w-[17%] border border-silver px-3 py-3.5 text-center">
+                    Action
+                  </th>
+                  <th className="w-[11%] border border-silver px-3 py-3.5 text-center">
+                    Status
+                  </th>
+                </tr>
+              </thead>
 
-            <div className="w-full overflow-x-auto">
+              <tbody>
+                {services.map((service) => (
+                  <tr
+                    key={service.id}
+                    className="bg-white transition-colors hover:bg-[#f8faff]"
+                  >
+                    <td className="break-words border border-silver px-4 py-5 align-middle text-sm font-bold leading-6 text-[#13264d]">
+                      {service.title}
+                    </td>
 
-              <table className="w-full min-w-[1050px] table-fixed border-collapse text-left text-xs">
+                    <td className="break-words border border-silver px-4 py-5 align-middle text-xs leading-6 text-[#6b7280]">
+                      {service.shortText}
+                    </td>
 
-                {/* TABLE HEADER */}
-                <thead>
-                  <tr className="bg-[#f3f4f6] text-gray-900">
+                    <td className="whitespace-pre-line break-words border border-silver px-4 py-5 align-middle text-xs leading-6 text-[#333333]">
+                      {service.longText}
+                    </td>
 
-                    <th className="w-[18%] border border-[#d1d5db] px-3 py-3 font-semibold">
-                      Title
-                    </th>
-
-                    <th className="w-[19%] border border-[#d1d5db] px-3 py-3 font-semibold">
-                      Short Text
-                    </th>
-
-                    <th className="w-[33%] border border-[#d1d5db] px-3 py-3 font-semibold">
-                      Long Text
-                    </th>
-
-                    <th className="w-[16%] border border-[#d1d5db] px-3 py-3 font-semibold">
-                      Action
-                    </th>
-
-                    <th className="w-[14%] border border-[#d1d5db] px-3 py-3 font-semibold">
-                      Status
-                    </th>
-
-                  </tr>
-                </thead>
-
-                {/* TABLE BODY */}
-                <tbody>
-
-                  {services.map((service) => (
-
-                    <tr
-                      key={service.id}
-                      className="align-top transition-colors hover:bg-[#fafafa]"
-                    >
-
-                      {/* TITLE */}
-                      <td className="border border-[#d1d5db] px-3 py-4">
-
-                        <p className="text-lg font-semibold leading-7 text-midnightblue">
-                          {service.title}
-                        </p>
-
-                      </td>
-
-                      {/* SHORT TEXT */}
-                      <td className="border border-[#d1d5db] px-3 py-4">
-
-                        <p className="leading-6 text-slategray">
-                          {service.shortText}
-                        </p>
-
-                      </td>
-
-                      {/* LONG TEXT */}
-                      <td className="border border-[#d1d5db] px-3 py-4">
-
-                        <div className="max-h-[280px] overflow-y-auto whitespace-pre-line leading-5 text-gray-900">
-                          {service.longText || "-"}
-                        </div>
-
-                      </td>
-
-                      {/* ACTION */}
-                      <td className="border border-[#d1d5db] px-3 py-4">
-
-                        <div className="flex flex-wrap items-center gap-2">
-
-                          <button
-                            type="button"
-                            onClick={() =>
-                              handleAction(service.id, "Publish")
-                            }
-                            className={`
-                              rounded-lg px-3 py-2 text-xs font-medium
-                              transition
-                              ${
-                                service.action === "Publish"
-                                  ? "bg-[#d1fae5] text-[#047857]"
-                                  : "bg-[#e5e7eb] text-gray-700 hover:bg-[#d1fae5]"
-                              }
-                            `}
-                          >
-                            Publish
-                          </button>
-
-                          <button
-                            type="button"
-                            onClick={() =>
-                              handleAction(service.id, "Draft")
-                            }
-                            className={`
-                              rounded-lg px-3 py-2 text-xs font-medium
-                              transition
-                              ${
-                                service.action === "Draft"
-                                  ? "bg-[#fee2e2] text-[#b91c1c]"
-                                  : "bg-[#e5e7eb] text-gray-700 hover:bg-[#fee2e2]"
-                              }
-                            `}
-                          >
-                            Draft
-                          </button>
-
-                        </div>
-
-                      </td>
-
-                      {/* STATUS */}
-                      <td className="border border-[#d1d5db] px-3 py-4 text-center">
-
-                        <span
-                          className={`
-                            inline-flex items-center justify-center
-                            rounded border px-3 py-2
-                            text-xs font-medium
-                            ${
-                              service.status === "Active"
-                                ? "border-[#6ee7b7] bg-[#a7f3d0] text-[#047857]"
-                                : "border-[#fca5a5] bg-[#fecdd3] text-[#b91c1c]"
-                            }
-                          `}
+                    <td className="border border-silver px-2 py-5 align-middle">
+                      <div className="flex flex-wrap items-center justify-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            handleAction(service.id, "Publish")
+                          }
+                          className={`rounded-md px-3 py-2 text-xs font-medium transition ${
+                            service.action === "Publish"
+                              ? "bg-[#3755ba] text-white"
+                              : "bg-[#e5e5e5] text-[#333333] hover:bg-[#d5d5d5]"
+                          }`}
                         >
-                          {service.status}
-                        </span>
+                          Publish
+                        </button>
 
-                      </td>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            handleAction(service.id, "Draft")
+                          }
+                          className={`rounded-md px-3 py-2 text-xs font-medium transition ${
+                            service.action === "Draft"
+                              ? "bg-[#3755ba] text-white"
+                              : "bg-[#e5e5e5] text-[#333333] hover:bg-[#d5d5d5]"
+                          }`}
+                        >
+                          Draft
+                        </button>
+                      </div>
+                    </td>
 
-                    </tr>
+                    <td className="border border-silver px-2 py-5 text-center align-middle">
+                      <span
+                        className={`inline-flex min-w-[75px] items-center justify-center rounded-md border px-2 py-2 text-xs font-semibold ${
+                          service.status === "Active"
+                            ? "border-[#3cb371] bg-[#98e6c0] text-[#176b45]"
+                            : "border-[#dc3545] bg-[#f8c9ce] text-[#c82333]"
+                        }`}
+                      >
+                        {service.status}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
 
-                  ))}
-
-                </tbody>
-
-              </table>
-
-            </div>
-
+                {services.length === 0 && (
+                  <tr>
+                    <td
+                      colSpan={5}
+                      className="px-4 py-10 text-center text-gray-500"
+                    >
+                      Belum ada service.
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
           </div>
-
-          {/* TOTAL SERVICE */}
-          <div className="mt-4 text-sm text-white">
-            Total Services: {services.length}
-          </div>
-
         </div>
-
       </main>
 
-      {/* ADD SERVICE MODAL */}
-      {showModal && (
-
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-4">
-
-          <div className="w-full max-w-[550px] rounded-xl bg-white p-6 shadow-xl">
-
-            <div className="mb-6 flex items-center justify-between">
-
-              <h2 className="text-xl font-semibold text-midnightblue">
-                Add New Service
+      {/* Add Service Modal */}
+      {isModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+          <div className="w-full max-w-lg rounded-xl bg-white p-6 shadow-xl">
+            <div className="mb-5 flex items-center justify-between">
+              <h2 className="text-xl font-bold text-[#13264d]">
+                Add Service
               </h2>
 
               <button
                 type="button"
-                onClick={() => setShowModal(false)}
-                className="text-2xl text-gray-500 hover:text-black"
+                onClick={() => setIsModalOpen(false)}
+                className="text-2xl text-[#777777] hover:text-black"
                 aria-label="Close modal"
               >
-                ×
+                &times;
               </button>
-
             </div>
 
-            <form
-              onSubmit={handleAddService}
-              className="flex flex-col gap-4"
-            >
-
-              {/* TITLE */}
+            <form onSubmit={handleAddService} className="space-y-4">
               <div>
-
-                <label className="mb-2 block text-sm font-medium text-gray-900">
+                <label className="mb-2 block text-sm font-medium text-[#333333]">
                   Title
                 </label>
 
                 <input
                   type="text"
-                  required
-                  value={newService.title}
-                  onChange={(e) =>
-                    setNewService({
-                      ...newService,
-                      title: e.target.value,
-                    })
-                  }
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
                   placeholder="Enter service title"
-                  className="w-full rounded-lg border border-gray-300 px-3 py-3 text-sm outline-none focus:border-dodgerblue"
+                  className="w-full rounded-lg border border-[#cccccc] px-3 py-2.5 text-sm text-black outline-none focus:border-[#3755ba]"
+                  required
                 />
-
               </div>
 
-              {/* SHORT TEXT */}
               <div>
-
-                <label className="mb-2 block text-sm font-medium text-gray-900">
+                <label className="mb-2 block text-sm font-medium text-[#333333]">
                   Short Text
                 </label>
 
                 <textarea
-                  required
-                  rows={3}
-                  value={newService.shortText}
-                  onChange={(e) =>
-                    setNewService({
-                      ...newService,
-                      shortText: e.target.value,
-                    })
-                  }
+                  value={shortText}
+                  onChange={(e) => setShortText(e.target.value)}
                   placeholder="Enter short description"
-                  className="w-full resize-none rounded-lg border border-gray-300 px-3 py-3 text-sm outline-none focus:border-dodgerblue"
+                  rows={3}
+                  className="w-full resize-y rounded-lg border border-[#cccccc] px-3 py-2.5 text-sm text-black outline-none focus:border-[#3755ba]"
+                  required
                 />
-
               </div>
 
-              {/* LONG TEXT */}
               <div>
-
-                <label className="mb-2 block text-sm font-medium text-gray-900">
+                <label className="mb-2 block text-sm font-medium text-[#333333]">
                   Long Text
                 </label>
 
                 <textarea
-                  required
+                  value={longText}
+                  onChange={(e) => setLongText(e.target.value)}
+                  placeholder="Enter detailed description"
                   rows={5}
-                  value={newService.longText}
-                  onChange={(e) =>
-                    setNewService({
-                      ...newService,
-                      longText: e.target.value,
-                    })
-                  }
-                  placeholder="Enter full description"
-                  className="w-full resize-y rounded-lg border border-gray-300 px-3 py-3 text-sm outline-none focus:border-dodgerblue"
+                  className="w-full resize-y rounded-lg border border-[#cccccc] px-3 py-2.5 text-sm text-black outline-none focus:border-[#3755ba]"
                 />
-
               </div>
 
-              {/* BUTTON */}
-              <div className="mt-2 flex justify-end gap-3">
-
+              <div className="flex justify-end gap-3 pt-2">
                 <button
                   type="button"
-                  onClick={() => setShowModal(false)}
-                  className="rounded-lg border border-gray-300 px-5 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                  onClick={() => setIsModalOpen(false)}
+                  className="rounded-lg border border-[#cccccc] px-4 py-2 text-sm text-[#333333] hover:bg-[#f2f2f2]"
                 >
                   Cancel
                 </button>
 
                 <button
                   type="submit"
-                  className="rounded-lg bg-dodgerblue px-5 py-2 text-sm font-medium text-white hover:bg-royalblue"
+                  className="rounded-lg bg-[#3755ba] px-5 py-2 text-sm font-medium text-white hover:bg-[#2c44ca]"
                 >
                   Save Service
                 </button>
-
               </div>
-
             </form>
-
           </div>
-
         </div>
-
       )}
-
     </div>
   );
-};
-
-export default ServiceDashboard;
+}

@@ -1,30 +1,25 @@
 
-import type { Metadata } from "next";
-import "./globals.css";
+"use client";
+
+import { usePathname } from "next/navigation";
 import SideBar from "@/components/admin/sidebar";
 
-export const metadata: Metadata = {
-  title: "Wiweka Management",
-  description:
-    "Professional business management solutions for sustainable growth.",
-};
-
-export default function RootLayout({
+export default function AdminLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
-  return (
-    <html lang="en">
-      <body className="min-h-screen flex bg-white font-inter">
-        {/* Sidebar */}
-        <SideBar />
+}) {
+  const pathname = usePathname();
 
-        {/* Main Content */}
-        <main className="flex-1 min-w-0 min-h-screen">
-          {children}
-        </main>
-      </body>
-    </html>
+  const isLoginPage = pathname === "/admin";
+
+  return (
+    <div className="min-h-screen">
+      {!isLoginPage && <SideBar />}
+
+      <main className={!isLoginPage ? "ml-[15rem]" : ""}>
+        {children}
+      </main>
+    </div>
   );
 }
