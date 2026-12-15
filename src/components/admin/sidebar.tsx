@@ -20,7 +20,7 @@ const SideBar = () => {
   };
 
   return (
-    <aside className="fixed left-0 top-0 z-50 flex h-screen w-[15rem] flex-col overflow-hidden bg-ghostwhite">
+    <aside className="fixed left-0 top-0 z-50 flex h-screen w-[15rem] max-w-[1440px] flex-col overflow-hidden bg-ghostwhite">
 
       {/* LOGO */}
       <div className="mt-[1.938rem] flex h-[4.938rem] w-full items-center justify-center">
