@@ -23,22 +23,24 @@ const Navbar = () => {
       <div
         className="
           relative
+          mx-auto
           flex
-          min-h-[4.25rem]
+          min-h-[5.25rem]
           w-full
+          max-w-[90rem]
           items-center
           justify-between
-          gap-5
+          gap-3
           px-4
-          py-px
-          sm:min-h-[4.5rem]
+          py-1
+          sm:min-h-[5.5rem]
           sm:px-6
-          md:min-h-[5.375rem]
+          md:min-h-[5.5rem]
           md:px-12
           lg:min-h-[5.375rem]
+          lg:gap-5
           lg:px-20
-          max-w-[90rem]
-          mx-auto
+          lg:py-px
         "
       >
         {/* LOGO */}
@@ -46,12 +48,12 @@ const Navbar = () => {
           className="
             relative
             flex
-            min-h-[4.25rem]
+            min-h-[5rem]
             w-[9.8125rem]
             shrink-0
             items-center
             overflow-hidden
-            sm:min-h-[4.5rem]
+            sm:min-h-[5.25rem]
             md:min-h-[5.375rem]
           "
         >
@@ -63,10 +65,11 @@ const Navbar = () => {
             priority
             className="
               h-auto
-              w-[6.5rem]
+              w-[8rem]
               object-contain
-              sm:w-[7rem]
-              md:w-[7.5rem]
+              sm:w-[8.25rem]
+              md:w-[8.5rem]
+              lg:w-[7.5rem]
             "
           />
         </div>
@@ -124,9 +127,7 @@ const Navbar = () => {
             lg:flex
           "
         >
-          <span className="text-base">
-            Contact
-          </span>
+          <span className="text-base">Contact</span>
 
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -146,36 +147,38 @@ const Navbar = () => {
         </Link>
 
         {/* CONTACT + HAMBURGER MOBILE & TABLET */}
-        <div className="flex shrink-0 items-center justify-end gap-3 lg:hidden">
+        <div className="flex shrink-0 items-center justify-end gap-2 sm:gap-3 lg:hidden">
 
           {/* CONTACT BUTTON */}
           <Link
             href="/contact"
             className="
               flex
-              h-[2.5625rem]
-              w-[5.75rem]
+              h-[3rem]
+              w-[6.25rem]
               shrink-0
               items-center
               justify-center
               gap-[0.3125rem]
-              rounded-[0.3125rem]
+              rounded-[0.375rem]
               bg-slateblue
-              p-2.5
+              px-2
               text-white
               transition-all
               duration-200
               hover:bg-[#243bb0]
+              sm:h-[3.125rem]
+              sm:w-[6.5rem]
             "
           >
-            <span className="text-sm sm:text-base">
+            <span className="text-base font-medium">
               Contact
             </span>
 
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              width="11"
-              height="11"
+              width="12"
+              height="12"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -197,64 +200,57 @@ const Navbar = () => {
             onClick={() => setIsOpen(!isOpen)}
             className="
               flex
-              h-12
-              w-12
+              h-[3.5rem]
+              w-[3.5rem]
+              shrink-0
               flex-col
               items-center
               justify-center
-              gap-1.5
+              gap-[0.4rem]
               rounded-[0.625rem]
               transition
               duration-200
               hover:bg-black/5
-              sm:h-[3.25rem]
-              sm:w-[3.25rem]
-              md:h-[3.5rem]
-              md:w-[3.5rem]
+              sm:h-[3.75rem]
+              sm:w-[3.75rem]
             "
           >
-            {/* GARIS 1 */}
             <span
               className={`
                 block
-                h-0.5
-                w-6
+                h-[0.125rem]
+                w-[2rem]
+                rounded-full
                 bg-black
                 transition-all
                 duration-300
-                sm:w-[1.625rem]
-                md:w-7
-                ${isOpen ? "translate-y-2 rotate-45" : ""}
+                ${isOpen ? "translate-y-[0.525rem] rotate-45" : ""}
               `}
             />
 
-            {/* GARIS 2 */}
             <span
               className={`
                 block
-                h-0.5
-                w-6
+                h-[0.125rem]
+                w-[2rem]
+                rounded-full
                 bg-black
                 transition-all
                 duration-300
-                sm:w-[1.625rem]
-                md:w-7
                 ${isOpen ? "opacity-0" : "opacity-100"}
               `}
             />
 
-            {/* GARIS 3 */}
             <span
               className={`
                 block
-                h-0.5
-                w-6
+                h-[0.125rem]
+                w-[2rem]
+                rounded-full
                 bg-black
                 transition-all
                 duration-300
-                sm:w-[1.625rem]
-                md:w-7
-                ${isOpen ? "-translate-y-2 -rotate-45" : ""}
+                ${isOpen ? "-translate-y-[0.525rem] -rotate-45" : ""}
               `}
             />
           </button>

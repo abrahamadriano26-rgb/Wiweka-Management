@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 
 const experiences = [
@@ -25,7 +26,7 @@ const experiences = [
 
 const About2 = () => {
   return (
-    <section className="w-full overflow-hidden bg-white py-16 md:py-20">
+    <section className="w-full overflow-hidden bg-white py-12 sm:py-16 md:py-20">
       <div
         className="
           mx-auto
@@ -33,8 +34,9 @@ const About2 = () => {
           max-w-[75rem]
           flex-col
           items-center
-          gap-10
-          px-6
+          gap-8
+          px-4
+          sm:px-6
           lg:flex-row
           lg:items-center
           lg:gap-24
@@ -66,14 +68,18 @@ const About2 = () => {
 
         {/* CONTENT */}
         <div className="w-full lg:w-[65%]">
+
           {/* POSITION */}
-          <p className="mb-3 text-sm font-medium text-[#2D4AA2]">
+          <p className="mb-2 text-center text-sm font-medium text-[#2D4AA2] lg:text-left">
             Founder & CEO
           </p>
 
           {/* NAME */}
           <h2
             className="
+              mx-auto
+              max-w-[30rem]
+              text-center
               text-[2rem]
               font-medium
               leading-[1.2]
@@ -81,6 +87,9 @@ const About2 = () => {
               text-black
               [text-shadow:0px_0.25rem_0.25rem_rgba(0,0,0,0.25)]
               sm:text-[2.5rem]
+              lg:mx-0
+              lg:max-w-none
+              lg:text-left
             "
           >
             Dipl.-Ing. I Ketut Kartika Tanjana
@@ -89,13 +98,21 @@ const About2 = () => {
           {/* DESCRIPTION */}
           <p
             className="
-              mt-5
+              mx-auto
+              mt-4
               max-w-[38rem]
-              text-[0.9375rem]
+              text-center
+              text-[0.875rem]
               font-light
-              leading-[1.75rem]
-              text-gray-700
+              leading-[1.5625rem]
+              text-black
+              [text-shadow:0px_0.125rem_0.25rem_rgba(0,0,0,0.25)]
               sm:text-base
+              lg:mx-0
+              lg:mt-5
+              lg:text-left
+              lg:text-gray-700
+              lg:shadow-none
             "
           >
             A visionary entrepreneur with over two decades of experience in
@@ -103,27 +120,31 @@ const About2 = () => {
             ventures across Indonesia.
           </p>
 
+          {/* TIMELINE TITLE - MOBILE */}
+          <h3 className="mb-4 mt-7 text-center text-base font-bold text-black lg:hidden">
+            Entrepreneurship Timeline
+          </h3>
+
           {/* EXPERIENCE */}
-          <div className="mt-8 flex flex-col gap-3">
+          <div className="mt-7 flex flex-col gap-3 lg:mt-8">
             {experiences.map((item) => (
               <div
                 key={item.description}
                 className="
                   flex
-                  min-h-[2.75rem]
-                  flex-col
-                  items-start
-                  gap-2
+                  min-h-[2.5rem]
+                  w-full
+                  flex-row
+                  items-center
+                  gap-3
                   rounded-[0.625rem]
                   border
                   border-gray-200
                   bg-white
                   px-3
                   py-2
-                  sm:flex-row
-                  sm:items-center
+                  shadow-[0px_0.125rem_0.25rem_rgba(0,0,0,0.20)]
                   sm:gap-5
-                  drop-shadow-[0px_0.125rem_0.25rem_rgba(0,0,0,0.20)]
                 "
               >
                 {/* PERIOD */}
@@ -131,15 +152,18 @@ const About2 = () => {
                   className="
                     inline-flex
                     min-w-[5.8125rem]
+                    shrink-0
                     items-center
                     justify-center
                     rounded-[0.3125rem]
                     bg-gray-200
                     px-2
                     py-1
-                    text-sm
+                    text-[0.8125rem]
                     font-medium
+                    leading-[1.5625rem]
                     text-[#2D4AA2]
+                    sm:text-sm
                   "
                 >
                   {item.period}
@@ -148,9 +172,9 @@ const About2 = () => {
                 {/* DESCRIPTION */}
                 <p
                   className="
-                    text-sm
+                    text-[0.8125rem]
                     font-light
-                    leading-6
+                    leading-[1.4]
                     text-black
                     sm:text-[0.9375rem]
                   "
